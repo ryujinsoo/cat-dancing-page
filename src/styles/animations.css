@@ -1,0 +1,80 @@
+﻿/* Created: 2026-06-17 10:51:09 */
+/* Dance 1: 좌우 흔들기 */
+@keyframes sway {
+  0%   { transform: rotate(-15deg) translateY(0px); }
+  25%  { transform: rotate(15deg) translateY(-8px); }
+  50%  { transform: rotate(-10deg) translateY(0px); }
+  75%  { transform: rotate(12deg) translateY(-6px); }
+  100% { transform: rotate(-15deg) translateY(0px); }
+}
+
+/* Dance 2: 점프 댄스 */
+@keyframes jumpDance {
+  0%   { transform: translateY(0px) scale(1); }
+  20%  { transform: translateY(-40px) scale(1.05) rotate(-5deg); }
+  40%  { transform: translateY(0px) scale(0.95); }
+  60%  { transform: translateY(-25px) scale(1.03) rotate(5deg); }
+  80%  { transform: translateY(0px) scale(0.97); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+/* Dance 3: 스핀 댄스 */
+@keyframes spinDance {
+  0%   { transform: rotate(0deg) scale(1); }
+  25%  { transform: rotate(90deg) scale(1.1); }
+  50%  { transform: rotate(180deg) scale(1); }
+  75%  { transform: rotate(270deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Dance 4: 바운스 댄스 */
+@keyframes bounceDance {
+  0%   { transform: translateY(0) scaleY(1); }
+  15%  { transform: translateY(-50px) scaleY(1.1); }
+  30%  { transform: translateY(0) scaleY(0.9); }
+  45%  { transform: translateY(-30px) scaleY(1.05); }
+  60%  { transform: translateY(0) scaleY(0.95); }
+  75%  { transform: translateY(-15px) scaleY(1.02); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+
+/* Dance 5: 위글 댄스 */
+@keyframes wiggle {
+  0%   { transform: skewX(0deg) translateX(0); }
+  15%  { transform: skewX(-10deg) translateX(-10px); }
+  30%  { transform: skewX(10deg) translateX(10px); }
+  45%  { transform: skewX(-8deg) translateX(-8px); }
+  60%  { transform: skewX(8deg) translateX(8px); }
+  75%  { transform: skewX(-4deg) translateX(-4px); }
+  100% { transform: skewX(0deg) translateX(0); }
+}
+
+/* 배경 별 반짝임 */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.4); }
+}
+
+/* 음표 올라가기 */
+@keyframes floatNote {
+  0%   { opacity: 1; transform: translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(-120px) rotate(20deg); }
+}
+
+/* 무대 조명 펄스 */
+@keyframes spotlight {
+  0%, 100% { opacity: 0.3; }
+  50%       { opacity: 0.7; }
+}
+
+/* 버튼 호버 펄스 */
+@keyframes btnPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.5); }
+  50%       { box-shadow: 0 0 0 12px rgba(255, 107, 107, 0); }
+}
+
+/* 고양이 그림자 */
+@keyframes shadowPulse {
+  0%, 100% { transform: scaleX(1); opacity: 0.3; }
+  50%       { transform: scaleX(0.7); opacity: 0.15; }
+}

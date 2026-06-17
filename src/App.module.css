@@ -1,0 +1,296 @@
+﻿/* Created: 2026-06-17 11:52:42 */
+/* ── Layout ── */
+.layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -1px;
+  text-shadow: none;
+  margin-bottom: 0.4rem;
+}
+
+.subtitle {
+  font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+}
+
+/* ── Main ── */
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  max-width: 700px;
+}
+
+/* ── Cat Stage ── */
+.cat-stage {
+  position: relative;
+  width: 340px;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.cat-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.cat-container {
+  cursor: pointer;
+}
+
+.cat-image {
+  width: 180px;
+  height: auto;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.4));
+}
+
+.cat-shadow {
+  width: 100px;
+  height: 18px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  margin-top: 4px;
+  filter: blur(6px);
+}
+
+.shadow-animate {
+  animation: shadowPulse 0.9s ease-in-out infinite;
+}
+
+/* ── Stars ── */
+.star {
+  position: absolute;
+  font-size: 0.75rem;
+  color: #ffd93d;
+  animation: twinkle linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Music Notes ── */
+.music-note {
+  position: absolute;
+  bottom: 60px;
+  font-size: 1.4rem;
+  animation: floatNote linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ── Spotlight ── */
+.spotlight {
+  position: absolute;
+  bottom: 0;
+  width: 120px;
+  height: 260px;
+  border-radius: 50% 50% 0 0;
+  pointer-events: none;
+  z-index: 0;
+  animation: spotlight 2s ease-in-out infinite;
+}
+
+.left-light {
+  left: 10px;
+  background: linear-gradient(to top, rgba(255, 200, 100, 0.12), transparent);
+  transform: rotate(-15deg);
+  transform-origin: bottom center;
+}
+
+.right-light {
+  right: 10px;
+  background: linear-gradient(to top, rgba(100, 180, 255, 0.12), transparent);
+  transform: rotate(15deg);
+  transform-origin: bottom center;
+}
+
+/* ── Dance Label ── */
+.dance-label {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  padding: 0.3rem 1rem;
+  font-size: 0.85rem;
+  color: white;
+  font-weight: 600;
+  white-space: nowrap;
+  z-index: 4;
+}
+
+/* ── Controls ── */
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.dance-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.nav-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  flex-shrink: 0;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.nav-btn:active {
+  transform: scale(0.95);
+}
+
+.dance-chips {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.chip {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.75);
+  border-radius: 20px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.chip:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.chip-active {
+  background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+  border-color: transparent;
+  color: white;
+  font-weight: 700;
+}
+
+/* ── Play Button ── */
+.play-btn {
+  padding: 0.85rem 2.5rem;
+  font-size: clamp(1rem, 3vw, 1.2rem);
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+  color: white;
+  letter-spacing: 0.5px;
+}
+
+.play-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 24px rgba(255, 107, 107, 0.45);
+}
+
+.play-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.play-btn.playing {
+  background: linear-gradient(135deg, #6bcb77, #4d96ff);
+  animation: btnPulse 1.5s ease-in-out infinite;
+}
+
+/* ── Hint ── */
+.hint {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+}
+
+/* ── Footer ── */
+.footer {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.35);
+  text-align: center;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .cat-stage {
+    width: 280px;
+    height: 260px;
+  }
+
+  .cat-image {
+    width: 140px;
+  }
+
+  .chip {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.6rem;
+  }
+
+  .play-btn {
+    padding: 0.75rem 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .cat-image {
+    width: 200px;
+  }
+
+  .cat-stage {
+    width: 400px;
+    height: 360px;
+  }
+}
